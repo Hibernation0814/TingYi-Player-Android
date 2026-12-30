@@ -1,0 +1,50 @@
+plugins { id 'com.android.application' }
+
+def phoneOnly = project.hasProperty("phoneOnly")
+def liteAssets = tasks.register('prepareLiteAssets', Sync) {
+    from 'src/main/assets'
+    exclude 'models/**', '*.onnx', '*.gguf', '*.bin'
+    into layout.buildDirectory.dir('liteAssets')
+}
+
+android {
+    namespace 'cn.tingyi.player'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    ndkVersion '29.0.14206865'
+    defaultConfig {
+        applicationId 'cn.tingyi.player'
+        minSdk 26
+        targetSdk 35
+        versionCode 114
+        versionName '1.6'
+        ndk {
+            abiFilters 'arm64-v8a'
+            if (!phoneOnly) abiFilters 'x86_64'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    sourceSets.main.assets.setSrcDirs([layout.buildDirectory.dir('liteAssets')])
+    androidResources { noCompress += ['mp4'] }
+    packagingOptions {
+        jniLibs { useLegacyPackaging = true }
+        resources { excludes += ['/META-INF/{AL2.0,LGPL2.1}', '/META-INF/DEPENDENCIES'] }
+    }
+    lint { abortOnError true }
+    testOptions { unitTests.includeAndroidResources = true }
+}
+tasks.named("preBuild").configure { dependsOn liteAssets }
+dependencies {
+    implementation files('libs/vlc.aar', 'libs/ort.aar')
+    implementation 'androidx.annotation:annotation:1.7.1'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.lifecycle:lifecycle-livedata-core:2.7.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.10'
+    testImplementation 'junit:junit:4.13.2'
+}
