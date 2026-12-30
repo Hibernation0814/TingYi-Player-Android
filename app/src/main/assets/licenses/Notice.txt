@@ -1,0 +1,5 @@
+Tencent Hy-MT2-1.8B-Q4_K_M.gguf · copyright (c) 2026 Tencent. Apache License 2.0. See HY-License.txt. Unmodified model from https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF .
+
+Tencent Hy-MT2-1.8B-1.25Bit.gguf · copyright (c) 2026 Tencent. Apache License 2.0. See HY-Light-License.txt. Source https://huggingface.co/tencent/Hy-MT2-1.8B-1.25Bit-GGUF . Modified by TingYi for 1.3. The ternary weights were re-packed from the STQ1_0 stride-16 layout to TQ1_0 without changing their ternary values or scales. The GGUF file type, tensor types and byte offsets were updated. No retraining.
+
+The build of llama.cpp in this APK was modified by TingYi for 1.3 to disable eager population of pages belonging to unrelated APK assets. See the included llama-cpp.txt.
