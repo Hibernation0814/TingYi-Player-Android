@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="probe_in_progress">正在测试 %1$s，只发送内置日语例句…</string>
+</resources>

@@ -1,0 +1,29 @@
+<resources>
+    <!-- New installs and updates start in light mode. The activity restores
+         the locally chosen mode before creating any views. -->
+    <style name="TingYiTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F5F7F9</item>
+        <item name="android:colorBackground">#F5F7F9</item>
+        <item name="android:colorAccent">#007964</item>
+        <item name="android:textColorPrimary">#15212C</item>
+        <item name="android:textColorSecondary">#56687B</item>
+        <item name="android:statusBarColor">#F5F7F9</item>
+        <item name="android:navigationBarColor">#F5F7F9</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+    <style name="TingYiDark" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0D0F12</item>
+        <item name="android:colorBackground">#0D0F12</item>
+        <item name="android:colorAccent">#68E7C1</item>
+        <item name="android:textColorPrimary">#F3F6FA</item>
+        <item name="android:textColorSecondary">#A9B6C5</item>
+        <item name="android:statusBarColor">#0D0F12</item>
+        <item name="android:navigationBarColor">#0D0F12</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+    <color name="logo_bg">#152837</color>
+</resources>
