@@ -1,0 +1,77 @@
+听译播放器 Android 1.6   |   组件与许可
+
+语音识别与文件播放在手机上完成。第三方组件和模型保留各自的许可与声明。版本及校验信息可查阅仓库中的 components-sha256.txt、app/build.gradle 和 ModelCatalog.java。有关翻译模型的完整许可和使用条款，见app/src/main/assets/licenses/ 下的 HY-License.txt、HY-Light-License.txt 和 Notice.txt。轻量翻译模型按下文所述转换存储格式。腾讯没有参与、赞助或为本应用背书。
+
+播放
+  VideoLAN LibVLC for Android，org.videolan.android:libvlc-all:3.7.8
+  https://code.videolan.org/videolan/libvlcjni
+  https://repo.maven.apache.org/maven2/org/videolan/android/libvlc-all/3.7.8/
+  许可见 vlc-license.txt。构建脚本从 Maven Central 获取原始 AAR。
+
+本地语音识别
+  OpenAI Whisper，含多语言 tiny、base 和 small 的 ggml Q5_1 权重
+  https://github.com/openai/whisper
+  https://huggingface.co/ggerganov/whisper.cpp
+  许可见 whisper-license.txt。
+  whisper.cpp v1.9.6
+  https://github.com/ggml-org/whisper.cpp/tree/v1.9.6
+  许可见 whisper-cpp.txt。
+  Silero VAD v6.2.0，使用 whisper.cpp 仓库附带的转换格式
+  https://github.com/snakers4/silero-vad
+  许可见 silero-license.txt。
+
+联网翻译
+  「国内直连」使用哔哩哔哩 Index-Translate-35B-A3B 的免费公开接口，不需要填写密钥。安装包不含该模型的权重。网络、限流与接口策略可能影响使用。服务不可用时，剩余字幕会尝试使用已安装的本地模型。未安装时可选择下载、导入或保留原文。
+  https://index-translate.bilibili.com/
+  https://github.com/bilibili/Index-Translate/blob/main/README_zh.md
+
+  「Google 翻译」沿用旧版的网页翻译服务。「自动切换」先尝试哔哩哔哩，缺失部分按顺序交给 Google 与本地模型。通过 HTTPS 发送待译文字和语种，不发送音视频、时间轴或文件名。主动点击「测试连接」时只发送内置例句。私密内容请选择「仅本地」。
+  https://translate.google.com/
+  https://policies.google.com/privacy
+
+离线翻译
+  Tencent Hy-MT2-1.8B-GGUF，Hy-MT2-1.8B-Q4_K_M.gguf
+  https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/tree/6c541cd9ceb0f6ae60efb2c29fb597a498203db1
+  SHA-256 为 dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699。模型授权见 HY-License.txt。
+  Tencent Hy-MT2-1.8B-1.25Bit-GGUF
+  https://huggingface.co/tencent/Hy-MT2-1.8B-1.25Bit-GGUF/tree/3f2fe202e781633b8c0210a88e6961719e76213e
+  轻量模式将原始 STQ1_0 权重转换为 TQ1_0 储存，保留三值权重及逐块缩放系数。安卓转换代码见 TernaryPack.java，独立复核脚本为 repack-light.py。
+  原始 SHA-256 为 cc497fe8f033b52b3b8b00a7669e9661435432f9d4cd43f7ed24400c01507a93。
+  转换后 SHA-256 为 d50fd43d49e3ff35de00146cae5555aed9b8afdf587c1c53aa04960e25014bf9。许可见 HY-Light-License.txt。
+  llama.cpp v1.2.0（本项目构建时关闭了整个 APK 的预读）
+  https://github.com/ggml-org/llama.cpp/tree/v1.2.0
+  许可见 llama-cpp.txt。
+
+画面字幕和中文处理
+  PP-OCRv4 中文检测与识别 ONNX 模型及字符表，模型按需从魔搭 RapidAI/RapidOCR 获取，字符表保留在应用内
+  https://github.com/RapidAI/RapidOCR
+  https://github.com/PaddlePaddle/PaddleOCR
+  许可见 paddle-license.txt。
+  ONNX Runtime Android，com.microsoft.onnxruntime:onnxruntime-android:1.23.2
+  https://github.com/microsoft/onnxruntime/tree/v1.23.2
+  https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.23.2/
+  许可见 onnx-license.txt。
+  OpenCC 繁体到简体的词表和单字表，来自 OpenCC 组件
+  https://github.com/BYVoid/OpenCC
+  https://github.com/yichen0831/opencc-python
+  许可见 opencc-license.txt。
+
+构建与运行
+  AndroidX 和 Kotlin 标准库，详见项目依赖声明
+  https://android.googlesource.com/platform/frameworks/support/
+  https://github.com/JetBrains/kotlin
+  https://www.apache.org/licenses/LICENSE-2.0
+  Android NDK r29，原生运行库相关声明见 NDK-NOTICE.txt 和 NDK-toolchain-NOTICE.txt。
+  Gradle 8.13 与 Gradle Wrapper
+  https://github.com/gradle/gradle/tree/v8.13.0
+
+样片
+  「清晨列车」为本机制作的短篇测试素材，包含原创列车画面与合成英语对白。说明中的截图仅使用本机测试视频。
+
+1.6 按需下载来源
+  APK 不再附带识别和翻译模型。下载前显示所需流量，下载后校验大小和 SHA-256。下载链接及校验值记录于 ModelCatalog.java。语音模型来自社区镜像，下载后与原版应用使用的文件逐字节校验。腾讯轻量模型转换前后分别校验。
+  https://modelscope.cn/models/cloudlnk/whisper.cpp
+  https://modelscope.cn/models/viggocx/whisper.cpp
+  https://modelscope.cn/models/RapidAI/RapidOCR
+  https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT2-1.8B-1.25Bit-GGUF
+  https://modelscope.cn/models/Tencent-Hunyuan/Hy-MT2-1.8B-GGUF
