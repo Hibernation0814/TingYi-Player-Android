@@ -1,0 +1,9 @@
+82048d1f462218adae4ba76477089ab0ba76093d84f733540066db1a8ba6b827  app/libs/ort.aar
+ee3392ee90b8dc36bee683191aed1c77a250e8329b8688630d05f8f9486ed726  app/libs/vlc.aar
+ce6fea9ec60eb2fe6111c0588b2a6e250ae42a05a17c3fe292e2efc878844c30  app/src/main/jniLibs/arm64-v8a/libtycaps.so
+40c3259f14e611e63c1c32fb00c634772172ac74aeca4631254ba0616feb6ebb  app/src/main/jniLibs/arm64-v8a/libtylang_dot.so
+1abaa2de5d9cef2fa66b424381097b9c23f4e136bc3dc33a692945986d98c395  app/src/main/jniLibs/arm64-v8a/libtylang.so
+4e780a7adee0d58657aea7ffd9d12712b45b28548337e7eba6af30bf37f707d8  app/src/main/jniLibs/arm64-v8a/libtywhisper_dot.so
+170b00df695e60480a560079f8aaa9815dd5ca95c0ce21e3639b7eeec69546c5  app/src/main/jniLibs/arm64-v8a/libtywhisper.so
+006eb4442f0e147cf91658d6c678111bea056bd69c4ec6c3542c437ee33a310e  app/src/main/jniLibs/x86_64/libtylang.so
+893f9aaef6346e23f83e42b55928a84ef3dfd20c13511e4d511a89fdf9dd41f7  app/src/main/jniLibs/x86_64/libtywhisper.so
